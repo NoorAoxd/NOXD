@@ -1,87 +1,183 @@
-(function(){
-var d=document,R=d.documentElement,q=function(s){return d.querySelector(s)};
-function el(tag,cls,html){var e=d.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e}
-var L='html[data-theme=light] ';
-d.head.appendChild(el('style','',
-L+',[data-theme=light] body{background:#F5F7FB;color:#0B1730}'+
-'[data-theme=light]{--bg-primary:#fff;--bg-card:#fff;--bg-card-hover:#EAF1FD;--border-subtle:#DCE3EE;--border-bright:#B8C6DB;--metallic:#1E293B;--ice-blue:#1D4ED8;--sky-accent:#2563EB;--text-secondary:#334155;--text-muted:#526079}'+
-L+'#wave-canvas{filter:invert(1) hue-rotate(180deg);opacity:.55}'+
-L+'img[class^=logo-]{filter:invert(1) hue-rotate(180deg)}'+
-L+':is(h1,h2,h3,.section-title,.hero-title,.brand-name,.brand-lockup,.emblem-brand-arabic,.channel-card,.channel-title,.service-tab-btn:hover,.nav-links a:hover,.manager-tag strong){background-image:none;color:#0B1730;-webkit-text-fill-color:#0B1730}'+
-L+':is(.site-nav,.site-footer,.nav-links.mobile-open,.emblem-stage,.consult-form-card,.service-detail-panel,.package-card,.field-input,.field-select,.field-textarea,.hero-identity-pill,.manager-tag,.service-point-item,.service-tab-btn.active){background:#fff;color:#0B1730}'+
-L+'.btn-glow{background:#0B1730;color:#fff}'+L+'.btn-outline{background:#fff;color:#0B1730}'+L+'.form-feedback{color:#065F46}'+L+'.form-feedback.error{color:#991B1B}'+
-'.nx-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--border-bright);background:transparent;color:inherit;cursor:pointer;font-size:1rem}'+
-'.nx-box{border:1px solid var(--border-subtle);background:var(--bg-card);border-radius:14px;padding:16px 18px;margin-bottom:12px}.nx-box summary{cursor:pointer;font-weight:800}'+
-'.nx-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}'+
-'.nx-ico{width:48px;height:48px;border-radius:12px;border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;color:var(--sky-accent);text-decoration:none;font-size:1.2rem;font-weight:800}'+
-'.nx-wa{display:none;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:120;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;align-items:center;justify-content:center;font-size:1.7rem}@media(max-width:768px){.nx-wa{display:flex}}'));
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P2ZQMKNS');</script>
+<meta name="google-site-verification" content="google95a9478d5a90e119.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOXD | نوكسد لحلول الأعمال والخدمات</title>
+<meta name="description" content="استشارات وتشخيص مالي وإداري، تدريب، تطوير أعمال، وشبكة خبراء وإحالات استراتيجية.">
+<meta name="author" content="نور الحسين جاسم كيم">
+<meta property="og:title" content="NOXD | نوكسد لحلول الأعمال والخدمات">
+<meta property="og:description" content="معاً لصناعة قرارك المالي الأفضل.">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 306 280'%3E%3Crect width='306' height='280' fill='%23071330'/%3E%3Cpath fill='%23fff' d='M8 92H40L121 172L267 8H299V40L121 235L40 154V272H8Z'/%3E%3Cpath fill='%2360A5FA' d='M64 88C78 68 99 54 122 46V119L92 88L76 112Z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('noxd-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--bg:#06102A;--card:#0C1B3D;--line:#24375F;--text:#F4F7FC;--soft:#B8C6DB;--blue:#60A5FA;--l1:#F8FAFC;--l2:#AABBD0}
+:root[data-theme=light]{--bg:#F5F7FB;--card:#fff;--line:#D8E0EC;--text:#0B1730;--soft:#4A5875;--blue:#1D4ED8;--l1:#0B1730;--l2:#4A5875}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.45}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.3rem}
+nav{display:flex;gap:20px;font-weight:600}
+.ib{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;font-size:1rem}
+#menu{display:none}
+section{padding:56px 0}
+h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.35}
+h2{font-size:1.6rem;margin-bottom:20px}
+h3{font-size:1.05rem}
+p,li{color:var(--soft)}
+ul{padding-inline-start:20px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-block;padding:11px 22px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:800 .95rem Cairo,sans-serif;cursor:pointer}
+.main{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card,details,form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+details{margin-bottom:12px}
+summary{cursor:pointer;font-weight:800;font-size:1.1rem}
+details .grid{margin-top:14px}
+.card .btn{margin-top:10px;padding:7px 16px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+#review{display:none;white-space:pre-line;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ico{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--blue);font-size:1.2rem}
+footer{border-top:1px solid var(--line);padding:28px 0 90px;font-size:.85rem}
+.wa{display:none;position:fixed;left:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;place-items:center;font-size:1.7rem}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}#menu{display:block}nav{display:none;position:absolute;top:68px;inset-inline:0;background:var(--bg);padding:16px 20px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.wa{display:grid}header .main{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2ZQMKNS" height="0" width="0" style="display:none"></iframe></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<linearGradient id="s" x2="1" y2="1"><stop style="stop-color:var(--l1)"/><stop offset="1" style="stop-color:var(--l2)"/></linearGradient>
+<symbol id="logo" viewBox="0 0 306 280"><g fill="url(#s)"><path d="M122 83A91 91 0 0 1 205 77L183 99A61 61 0 0 0 122 105Z"/><path d="M246 96A111 111 0 0 1 255 170C255 220 214 261 164 261C145 261 128 256 112 247L133 225C144 230 154 233 165 233C199 233 227 205 227 171C227 149 220 130 207 116Z"/><path d="M8 92H40L121 172L267 8H299V40L121 235L40 154V272H8Z"/></g><path fill="#3B82F6" d="M64 88C78 68 99 54 122 46V119L92 88L76 112Z"/></symbol>
+</svg>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-/* الوضع الليلي والنهاري */
-var mq=window.matchMedia('(prefers-color-scheme: light)'),saved=null;
-try{saved=localStorage.getItem('noxd-theme')}catch(e){}
-var tb=el('button','nx-btn');tb.type='button';
-function theme(t){R.setAttribute('data-theme',t);tb.innerHTML='<i class="fa-solid '+(t==='light'?'fa-moon':'fa-sun')+'"></i>';tb.setAttribute('aria-label',t==='light'?'الوضع الليلي':'الوضع النهاري')}
-theme(saved||(mq.matches?'light':'dark'));
-tb.onclick=function(){var t=R.getAttribute('data-theme')==='light'?'dark':'light';theme(t);try{localStorage.setItem('noxd-theme',t)}catch(e){}};
-q('.nav-actions').prepend(tb);
-var stray=q('.site-nav nav>li');if(stray)q('#navLinks').appendChild(stray);
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg width="46" height="42"><use href="#logo"/></svg>NOXD</a>
+<nav id="nav"><a href="#services">الخدمات</a><a href="#packages">الباقات</a><a href="#process">طريقة العمل</a><a href="#network">الشراكات</a><a href="#about">من نحن</a><a href="#contact">تواصل</a><a href="https://noxd.substack.com/" target="_blank" rel="noopener">المقالات</a></nav>
+<div style="display:flex;gap:8px"><button class="ib" id="theme" aria-label="تبديل الوضع الليلي والنهاري"><i class="fa-solid fa-circle-half-stroke"></i></button><a class="btn main" href="#request">اطلب استشارة</a><button class="ib" id="menu" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button></div>
+</div></header>
 
-/* الواجهة */
-q('.hero-title').textContent='قرارات أعمالك تبدأ بفهم أرقامك';
-q('.hero-desc').textContent='نساعدك على فهم احتياجاتك المالية والإدارية، ونوصلك إلى الحل والخبرة المناسبة.';
-q('.hero-cta-row span').textContent='اطلب استشارة';
-q('#top').after(el('section','section','<h2 class="section-title">ماذا تحتاج؟</h2><div class="segments-grid">'+
-[['استشارة مالية أو إدارية','#consultation-form'],['تطوير مشروعي أو شركتي','#services'],['جهة أو خبير يقدم لي خدمة','#network']].map(function(a){return '<a class="btn-outline" href="'+a[1]+'">'+a[0]+'</a>'}).join('')+'</div>'));
+<main class="wrap" id="top">
+<section class="hero">
+<div><h1>قرارات أعمالك تبدأ بفهم أرقامك.</h1>
+<p>نساعدك على فهم احتياجاتك المالية والإدارية، ونوصلك إلى الحل والخبرة المناسبة.</p>
+<div class="row"><a class="btn main" href="#request">اطلب استشارة</a><a class="btn" href="#services">اكتشف خدماتنا</a></div></div>
+<div style="text-align:center"><svg width="200" height="183" role="img" aria-label="شعار NOXD"><use href="#logo"/></svg><h3>معاً لصناعة قرارك المالي الأفضل</h3><p dir="ltr">Business Solutions &amp; Strategic Referral Network</p></div>
+</section>
 
-/* الخدمات الاثنتا عشرة */
-var A='مباشرة من NOXD ضمن الكفاءة، أو مع خبير',B='بالتعاون مع خبير';
-var G=[['دراسات المشاريع وتطوير الأعمال','لرواد الأعمال والمشاريع الصغيرة والمتوسطة',[
-['دراسات الجدوى وتقييم المشاريع','التكاليف والإيرادات ورأس المال والتعادل والمخاطر','دراسة جدوى بسيناريوهات',B],
-['خطط الأعمال','وصف المشروع ونموذج العمل والتشغيل والأهداف','خطة عمل وخطة تنفيذ',A],
-['تحليل السوق وحجمه','السوق والمنافسون والعملاء','تقدير TAM وSAM وSOM',A]]],
-['التحليل المالي والأداء','للشركات القائمة والمشاريع',[
-['تحليل القوائم المالية','المركز المالي والدخل والتدفقات النقدية','قراءة مفسرة للمؤشرات',A],
-['تقييم الأداء المالي','الربحية والسيولة والكفاءة والملاءة والاتجاهات','تقييم مقارن ونقاط التحسين',A],
-['التقارير المالية الدورية','متابعة النتائج والانحرافات','تقرير دوري',A]]],
-['التخطيط والنمذجة المالية','لأصحاب الأعمال والباحثين عن تمويل',[
-['النمذجة المالية','اختبار الافتراضات والسيناريوهات','نموذج Excel ديناميكي',B],
-['الموازنات التقديرية','الإيرادات والمصروفات والتدفقات','موازنة وتوقعات',A],
-['القوائم المالية المستقبلية','وفق بيانات وافتراضات معلنة','قوائم دخل ومركز وتدفقات متوقعة',A],
-['نماذج التمويل وجذب المستثمرين','تهيئة العرض المالي دون ضمان التمويل','ملف مالي للعرض',B]]],
-['الحوكمة والتعاملات الاستراتيجية','للشركات',[
-['المخاطر والامتثال والحوكمة','تنظيم الإجراءات والسياسات','سجل مخاطر وإجراءات مقترحة',B+'؛ المسائل القانونية والضريبية تُحال لمختص مرخص'],
-['الاندماج والاستحواذ','دعم تحليلي ومالي أولي','تقييم استرشادي وفحص مالي',B]]]];
-var sv=q('#services'),old=q('.services-shell'),sel=q('#serviceOrPkg');
-sv.querySelector('.section-title').textContent='خدماتنا';
-sv.querySelector('.section-subtitle').textContent='أربع مجموعات. افتح المجموعة التي تناسبك.';
-G.forEach(function(g){var box=el('details','nx-box','<summary>'+g[0]+'</summary><p>لمن تناسب: '+g[1]+'</p>');
-g[2].forEach(function(s){var it=el('div','nx-box','<h3>'+s[0]+'</h3><p>'+s[1]+'<br>تحصل على: '+s[2]+'<br>طريقة التقديم: '+s[3]+'</p>'),a=el('a','btn-outline','اطلب الخدمة');a.href='#consultation-form';a.onclick=function(){sel.value=s[0]};sel.add(new Option(s[0],s[0]));it.appendChild(a);box.appendChild(it)});
-sv.appendChild(box)});
-['استشارة مالية','استشارة إدارية','تمويل مشروع (تشخيص وإحالة)','استثمار عقاري (إحالة)','استثمار في الأسهم (إحالة لوسيط مرخص)','خدمة أخرى'].forEach(function(n){sel.add(new Option(n,n))});
-var more=el('details','nx-box','<summary>التجهيز المحاسبي والتدريب وتفاصيل المحاور</summary>');more.appendChild(old);sv.appendChild(more);
+<section><h2>ماذا تحتاج؟</h2><div class="grid">
+<a class="card" href="#request"><h3>استشارة مالية أو إدارية</h3></a>
+<a class="card" href="#services"><h3>تطوير مشروعي أو شركتي</h3></a>
+<a class="card" href="#network"><h3>جهة أو خبير يقدم لي خدمة</h3></a>
+</div></section>
 
-/* الشبكة ونموذج الشراكة */
-var F=['اسم المؤسسة','نوع النشاط','الشخص المسؤول','وسيلة التواصل','الخدمات التي تقدمها','الموقع أو الحساب الرسمي','التعاون المقترح'];
-var net=el('section','section','<h2 class="section-title">خبرات متعددة، نقطة وصول واحدة</h2><p class="section-subtitle">جهات وشركاء مستهدفون: مكاتب محاسبة وتدقيق، مصارف، شركات وساطة مرخصة، تطوير عقاري، مراكز تدريب، أنظمة محاسبية، خدمات قانونية. في الإحالات المنظمة تتعاقد مباشرة مع الجهة المرخصة، ونفصح عن أي عمولة.</p><div class="nx-row"><a class="btn-glow" href="#consultation-form">أحتاج خدمة من شبكة NOXD</a></div><details class="nx-box" style="margin-top:16px"><summary>أريد الانضمام إلى شبكة شركاء NOXD</summary><form>'+F.map(function(f){return '<label class="field-group">'+f+'<input class="field-input" required></label>'}).join('')+'<button class="btn-outline">إرسال عبر واتساب</button><p>تقديم الطلب لا يعني اعتماد الشريك.</p></form></details>');
-net.id='network';q('#segments').before(net);
-net.querySelector('form').onsubmit=function(e){e.preventDefault();var m='طلب شراكة مع NOXD';this.querySelectorAll('input').forEach(function(i,n){m+='\n'+F[n]+': '+i.value});window.open('https://wa.me/9647866584120?text='+encodeURIComponent(m),'_blank','noopener')};
+<section id="services"><h2>خدماتنا</h2><div id="list"></div>
+<div class="grid">
+<div class="card"><h3>الاستشارات المالية والإدارية</h3><p>تشخيص وتخطيط، تنظيم الإجراءات، تطوير الأداء، ودعم القرار.</p></div>
+<div class="card"><h3>التدريب المالي والإداري</h3><p>Excel، تحليل القوائم، الموازنات، النمذجة، وخطط الأعمال.</p></div>
+<div class="card"><h3>التجهيز المحاسبي للمتاجر والشركات</h3><p>تهيئة البرامج ودليل الحسابات، والربط بمزودي الدفع المرخصين.</p></div>
+</div></section>
 
-/* التواصل */
-var grid=q('.contact-channels-grid'),row=el('div','nx-row');
-var links=[].slice.call(grid.children),main=['wa.me','mailto:','linkedin'];
-function icon(href,name,html){var a=el('a','nx-ico',html);a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name);a.title=name;row.appendChild(a)}
-links.forEach(function(a){var h=a.getAttribute('href');if(!main.some(function(k){return h.indexOf(k)>-1})){icon(h,a.querySelector('.channel-title').textContent,a.querySelector('.channel-icon').innerHTML);a.remove()}});
-icon('https://www.instagram.com/nooraoxd/','إنستغرام','<i class="fa-brands fa-instagram"></i>');
-icon('https://x.com/nooraoxd','X','𝕏');
-grid.after(row);
-var wa=el('a','nx-wa','<i class="fa-brands fa-whatsapp"></i>');wa.href='https://wa.me/9647866584120';wa.setAttribute('aria-label','واتساب');d.body.appendChild(wa);
+<section id="packages"><h2>الباقات</h2><div class="grid">
+<div class="card"><h3>باقة الانطلاق والتأسيس</h3><p>للأفكار الجديدة والمشاريع الناشئة.</p><ul><li>دراسة جدوى وخطة عمل</li><li>تهيئة البرنامج المحاسبي ودليل الحسابات</li><li>ربط مزود دفع مرخص عند انطباقه</li><li>جلسة لمناقشة المخرجات</li></ul><a class="btn" href="#request" data-s="باقة الانطلاق والتأسيس">اطلب عرض سعر</a></div>
+<div class="card"><h3>باقة النمو والتحليل المالي</h3><p>للشركات الطموحة للتوسع أو جذب المستثمرين.</p><ul><li>نموذج مالي ديناميكي عبر Excel</li><li>تحليل الأداء والربحية والسيولة</li><li>قوائم مالية مستقبلية</li><li>تحليل السيناريوهات والحساسية</li></ul><a class="btn" href="#request" data-s="باقة النمو والتحليل المالي">اطلب عرض سعر</a></div>
+<div class="card"><h3>الباقة الاستشارية الشاملة للشركات</h3><p>للشركات التي تحتاج متابعة دورية.</p><ul><li>تخطيط مالي مستمر وفق نطاق متفق عليه</li><li>إدارة المخاطر والامتثال</li><li>تطوير الإجراءات والسجلات</li><li>تدريب فريق العمل</li></ul><a class="btn" href="#request" data-s="الباقة الاستشارية الشاملة للشركات">اطلب عرض سعر</a></div>
+</div><p>ويمكنك طلب أي خدمة منفردة. السعر حسب نطاق العمل.</p></section>
 
-/* الضوابط والخصوصية */
-d.querySelectorAll('.segment-list span').forEach(function(s){if(s.textContent.indexOf('والضريبية')>-1)s.textContent='تنظيم الحسابات والهيكلة المالية (المسائل الضريبية تُحال لمختص)'});
-var lock=q('.fa-lock');if(lock)lock.nextElementSibling.textContent='نحرص على سرية معلومات العملاء';
-q('.form-intro').textContent='لا يحفظ الموقع طلبك. يصلنا فقط بعد ضغطك «إرسال» داخل واتساب. لا ترفق مستندات مالية حساسة.';
-q('#previewSummaryBtn span').textContent='راجع طلبك';
-q('.packages-grid').after(el('p','section-subtitle','السعر حسب نطاق المشروع؛ اطلب عرض سعر. ويمكنك طلب أي خدمة منفردة.'));
-q('.site-footer').appendChild(el('p','disclaimer','NOXD مشروع قيد التطوير والتحضير، ولم تُستكمل بعد إجراءات تسجيل وترخيص جميع أنشطته.'));
-q('.site-footer').appendChild(el('details','disclaimer','<summary>سياسة الخصوصية</summary>البيانات التي تكتبها تُنقل إلى واتساب عند اختيارك الإرسال، وتُستخدم للرد على طلبك. يستخدم الموقع Google Tag Manager، ويحفظ متصفحك اختيار الوضع الليلي أو النهاري. لطلب حذف بياناتك راسلنا على nooraoxd@gmail.com.'));
-})();
+<section id="process"><h2>كيف نعمل؟</h2><div class="grid">
+<div class="card"><h3>١. استمع إلينا</h3><p>أخبرنا عن احتياجك.</p></div>
+<div class="card"><h3>٢. التشخيص</h3><p>نفهم المشكلة ونحدد المسار.</p></div>
+<div class="card"><h3>٣. الحل</h3><p>نقدم الخدمة أو نربطك بالمتخصص.</p></div>
+<div class="card"><h3>٤. المتابعة</h3><p>نتابع الطلب ضمن نطاق الاتفاق.</p></div>
+</div></section>
+
+<section><h2>لمن نقدم خدماتنا؟</h2><p>أصحاب المشاريع الصغيرة والمتوسطة، الشركات القائمة، رواد الأعمال والشركات الناشئة، المستثمرون، والأفراد الراغبون في التثقيف المالي.</p></section>
+
+<section id="request"><h2>اطلب استشارة</h2>
+<form id="req">
+<label>١. ما الذي تحتاجه؟<select name="الخدمة" id="service"></select></label>
+<div class="grid">
+<label>٢. الاسم<input name="الاسم" required></label>
+<label>الشركة أو المشروع (اختياري)<input name="الشركة"></label>
+<label>الهاتف أو واتساب<input name="الهاتف" type="tel" dir="ltr" required></label>
+<label>نوع العميل<select name="نوع العميل"><option>فرد</option><option>مشروع ناشئ</option><option>شركة</option><option>مستثمر</option></select></label>
+<label>المدينة (اختياري)<input name="المدينة"></label>
+</div>
+<label>٣. اشرح لنا ما تحتاج إليه<textarea name="التفاصيل" rows="3"></textarea></label>
+<button class="btn main">راجع طلبك</button>
+<div id="review"><p id="summary"></p><button class="btn main" type="button" id="send">إرسال عبر واتساب</button></div>
+<p>لا يحفظ الموقع طلبك. يصلنا بعد ضغطك «إرسال» داخل واتساب. لا ترسل مستندات مالية حساسة.</p>
+</form></section>
+
+<section id="network"><h2>خبرات متعددة، نقطة وصول واحدة</h2>
+<p>جهات وشركاء مستهدفون: مكاتب المحاسبة والتدقيق، المصارف، شركات الوساطة المرخصة، التطوير العقاري، مراكز التدريب، الأنظمة المحاسبية، التسويق، والخدمات القانونية.</p>
+<p>في الإحالات المنظمة تتعاقد مباشرة مع الجهة المرخصة، ونفصح عن أي عمولة أو تضارب مصالح، ولا نضمن نتيجة الشريك.</p>
+<div class="row" style="margin-bottom:14px"><a class="btn" href="#request" data-s="خدمة من شبكة NOXD">أحتاج خدمة من شبكة NOXD</a></div>
+<details><summary>أريد الانضمام إلى شبكة شركاء NOXD</summary>
+<form id="partner">
+<label>اسم المؤسسة<input name="المؤسسة" required></label><label>نوع النشاط<input name="النشاط" required></label><label>الشخص المسؤول<input name="المسؤول" required></label><label>وسيلة التواصل<input name="التواصل" required></label><label>الخدمات التي تقدمها<input name="الخدمات" required></label><label>الموقع أو الحساب الرسمي<input name="الموقع"></label><label>التعاون المقترح<textarea name="المقترح" rows="3"></textarea></label>
+<button class="btn">إرسال عبر واتساب</button><p>تقديم الطلب لا يعني اعتماد الشريك.</p>
+</form></details></section>
+
+<section id="about"><h2>من نحن؟</h2>
+<p>NOXD منظومة متخصصة في الاستشارات والتشخيص المالي والإداري وتطوير الأعمال، تساعد الأفراد والشركات في فهم احتياجاتهم والوصول إلى الحلول والخبرات المناسبة.</p>
+<p><b>بإدارة: نور الحسين جاسم كيم</b></p></section>
+
+<section id="contact"><h2>تواصل معنا</h2>
+<div class="row"><a class="btn main" href="https://wa.me/9647866584120" target="_blank" rel="noopener">واتساب</a><a class="btn" href="mailto:nooraoxd@gmail.com">البريد الإلكتروني</a><a class="btn" href="https://www.linkedin.com/in/noor-alhussein-keem-25745a39a" target="_blank" rel="noopener">لينكد إن</a></div>
+<div class="row" id="social"></div></section>
+</main>
+
+<footer><div class="wrap">
+<p>NOXD مشروع قيد التطوير والتحضير، ولم تُستكمل إجراءات تسجيل وترخيص جميع أنشطته.</p>
+<p>المحتوى والخدمات التثقيفية والتحليلية لا تمثل ضماناً للعوائد أو النتائج، ولا تحل محل الاستشارة القانونية أو الضريبية أو الاستثمارية المرخصة.</p>
+<details><summary>سياسة الخصوصية</summary><p>ما تكتبه في النماذج ينتقل إلى واتساب عند اختيارك الإرسال، ونستخدمه للرد على طلبك. يستخدم الموقع Google Tag Manager، ويحفظ متصفحك اختيار المظهر. لطلب حذف بياناتك راسلنا على nooraoxd@gmail.com.</p></details>
+<p>© 2027 NOXD · NOOR AOXD</p>
+</div></footer>
+<a class="wa" href="https://wa.me/9647866584120" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+var $=function(i){return document.getElementById(i)},D='مباشرة أو مع خبير',E='بالتعاون مع خبير';
+var groups=[['دراسات المشاريع وتطوير الأعمال','لرواد الأعمال والمشاريع الصغيرة والمتوسطة',[['دراسات الجدوى وتقييم المشاريع','التكاليف والإيرادات ورأس المال والتعادل والمخاطر','دراسة بسيناريوهات',E],['خطط الأعمال','نموذج العمل والتشغيل والأهداف','خطة عمل وتنفيذ',D],['تحليل السوق وحجمه','السوق والمنافسون والعملاء','تقدير TAM وSAM وSOM',D]]],
+['التحليل المالي والأداء','للشركات القائمة والمشاريع',[['تحليل القوائم المالية','المركز المالي والدخل والتدفقات','قراءة مفسرة للمؤشرات',D],['تقييم الأداء المالي','الربحية والسيولة والكفاءة والملاءة','تقييم ونقاط تحسين',D],['التقارير المالية الدورية','متابعة النتائج والانحرافات','تقرير دوري',D]]],
+['التخطيط والنمذجة المالية','لأصحاب الأعمال والباحثين عن تمويل',[['النمذجة المالية','اختبار الافتراضات والسيناريوهات','نموذج Excel',E],['الموازنات التقديرية','الإيرادات والمصروفات والتدفقات','موازنة وتوقعات',D],['القوائم المالية المستقبلية','وفق افتراضات معلنة','قوائم متوقعة',D],['نماذج التمويل وجذب المستثمرين','تهيئة العرض المالي دون ضمان التمويل','ملف مالي للعرض',E]]],
+['الحوكمة والتعاملات الاستراتيجية','للشركات',[['المخاطر والامتثال والحوكمة','المسائل القانونية والضريبية تُحال لمختص مرخص','سجل مخاطر وإجراءات',E],['الاندماج والاستحواذ','دعم تحليلي ومالي أولي','تقييم استرشادي وفحص مالي',E]]]];
+var sel=$('service');
+['استشارة مالية','استشارة إدارية','تدريب مالي وإداري','تمويل مشروع (تشخيص وإحالة)','استثمار عقاري (إحالة)','استثمار في الأسهم (إحالة لوسيط مرخص)','خدمة أخرى','خدمة من شبكة NOXD','التجهيز المحاسبي','باقة الانطلاق والتأسيس','باقة النمو والتحليل المالي','الباقة الاستشارية الشاملة للشركات'].forEach(function(n){sel.add(new Option(n))});
+$('list').innerHTML=groups.map(function(g){return '<details><summary>'+g[0]+'</summary><p>لمن تناسب: '+g[1]+'</p><div class="grid">'+g[2].map(function(s){sel.add(new Option(s[0]));return '<div class="card"><h3>'+s[0]+'</h3><p>'+s[1]+'<br>تحصل على: '+s[2]+'<br>التقديم: '+s[3]+'</p><a class="btn" href="#request" data-s="'+s[0]+'">اطلب الخدمة</a></div>'}).join('')+'</div></details>'}).join('');
+document.querySelectorAll('[data-s]').forEach(function(a){a.onclick=function(){sel.value=a.dataset.s;$('review').style.display='none'}});
+
+$('social').innerHTML=[['إنستغرام','https://www.instagram.com/nooraoxd/','instagram'],['X','https://x.com/nooraoxd',''],['تيك توك','https://www.tiktok.com/@nooraoxd','tiktok'],['فيسبوك','https://www.facebook.com/share/187zGgYFCK/','facebook-f'],['يوتيوب','https://youtube.com/@nooraoxd','youtube'],['تليجرام','https://t.me/nooraoxd','telegram'],['قناة واتساب','https://whatsapp.com/channel/0029VbEt5UA9cDDSWVR4Ju32','whatsapp']].map(function(s){return '<a class="ico" target="_blank" rel="noopener" aria-label="'+s[0]+'" title="'+s[0]+'" href="'+s[1]+'">'+(s[2]?'<i class="fa-brands fa-'+s[2]+'"></i>':'𝕏')+'</a>'}).join('');
+
+function text(form,title){var m=title;new FormData(form).forEach(function(v,k){if(v.trim())m+='\n'+k+': '+v.trim()});return m}
+function send(m){window.open('https://wa.me/9647866584120?text='+encodeURIComponent(m),'_blank','noopener')}
+var msg='';
+$('req').onsubmit=function(e){e.preventDefault();msg=text(this,'طلب استشارة من NOXD');$('summary').textContent=msg;$('review').style.display='block'};
+$('req').oninput=function(){$('review').style.display='none'};
+$('send').onclick=function(){send(msg);$('summary').textContent='شكراً لثقتك بـ NOXD. أكمل الإرسال داخل واتساب، وسنراجع طلبك ونتواصل معك.'};
+$('partner').onsubmit=function(e){e.preventDefault();send(text(this,'طلب شراكة مع NOXD'))};
+
+$('theme').onclick=function(){var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('noxd-theme',t)}catch(e){}};
+$('menu').onclick=function(){$('nav').classList.toggle('open')};
+$('nav').onclick=function(){this.classList.remove('open')};
+
+var c=$('bg'),x=c.getContext('2d'),T=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){var W=c.width=innerWidth,H=c.height=innerHeight;x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--blue');for(var r=0;r<10;r++)for(var i=0;i<50;i++){x.beginPath();x.arc(i/49*W,H*(.4+r*.05)+Math.sin(i/6+T+r/3)*40,1.3,0,7);x.fill()}T+=.01;if(!still)requestAnimationFrame(draw)}
+draw();
+</script>
+</body>
+</html>
